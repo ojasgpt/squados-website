@@ -1,7 +1,8 @@
 import { LOGIN_URL } from '../links'
 import { Logo } from './Logo'
 
-const LINKS: Record<string, { label: string; href: string }[]> = {
+// A link without an address opens the enquiry form.
+const LINKS: Record<string, { label: string; href?: string }[]> = {
   Product: [
     { label: 'Features',    href: '#features'    },
     { label: 'Portals',     href: '#portals'     },
@@ -9,18 +10,19 @@ const LINKS: Record<string, { label: string; href: string }[]> = {
     { label: 'How it works',href: '#how-it-works'},
   ],
   Company: [
-    { label: 'About',   href: 'mailto:hello@squados.in'           },
-    { label: 'Contact', href: 'mailto:hello@squados.in'           },
+    { label: 'Contact' },
     { label: 'StepUp Academy', href: 'https://stepupacademy.in'   },
   ],
   Support: [
     { label: 'Get started',  href: '#pricing'                     },
-    { label: 'Book a demo',  href: 'mailto:hello@squados.in'      },
+    { label: 'Book a demo' },
     { label: 'Log in',       href: LOGIN_URL },
   ],
 }
 
-export function Footer() {
+const LINK_CLASS = 'inline-block py-1.5 text-sm text-muted transition-colors hover:text-ink'
+
+export function Footer({ onContact }: { onContact: () => void }) {
   return (
     <footer className="container-page pb-10 pt-16">
       <div className="grid grid-cols-2 gap-10 lg:grid-cols-5">
@@ -37,7 +39,9 @@ export function Footer() {
             <ul>
               {items.map(({ label, href }) => (
                 <li key={label}>
-                  <a href={href} className="inline-block py-1.5 text-sm text-muted transition-colors hover:text-ink">{label}</a>
+                  {href
+                    ? <a href={href} className={LINK_CLASS}>{label}</a>
+                    : <button onClick={onContact} className={LINK_CLASS}>{label}</button>}
                 </li>
               ))}
             </ul>
@@ -50,7 +54,6 @@ export function Footer() {
         <p>
           Built for{' '}
           <a href="https://stepupacademy.in" className="text-brand hover:underline">StepUp Academy</a>
-          {' '}· hello@squados.in
         </p>
       </div>
     </footer>

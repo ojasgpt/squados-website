@@ -105,7 +105,7 @@ export function Pricing({ onSelectPlan }: { onSelectPlan: (plan: string) => void
 
         <p className="mt-8 text-center text-[0.9375rem] text-muted">
           Need a custom plan for multiple academies, a club network, or global billing?{' '}
-          <a href="mailto:hello@squados.in" className="font-medium text-brand underline underline-offset-2">Talk to us</a>
+          <button onClick={() => onSelectPlan('Not sure yet')} className="font-medium text-brand underline underline-offset-2">Talk to us</button>
         </p>
       </div>
     </section>

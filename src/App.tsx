@@ -33,7 +33,7 @@ export default function App() {
       <Pricing onSelectPlan={openLead} />
       <CtaBanner onGetStarted={() => openLead()} />
       </main>
-      <Footer />
+      <Footer onContact={() => openLead()} />
       {leadOpen && <LeadForm defaultPlan={leadPlan} onClose={() => setLeadOpen(false)} />}
     </>
   )
