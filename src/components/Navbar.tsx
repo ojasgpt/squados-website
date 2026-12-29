@@ -1,61 +1,56 @@
-import { Layers } from 'lucide-react'
-import { motion } from 'motion/react'
-import { useEffect, useState } from 'react'
+import { Menu, X } from 'lucide-react'
+import { useState } from 'react'
+import { LOGIN_URL } from '../links'
+import { Logo } from './Logo'
 
 const LINKS = [
-  { label: 'Features',    href: '#features'     },
-  { label: 'How it works',href: '#how-it-works'  },
-  { label: 'Portals',     href: '#portals'       },
-  { label: 'Pricing',     href: '#pricing'       },
+  { label: 'Features',     href: '#features'     },
+  { label: 'How it works', href: '#how-it-works' },
+  { label: 'Portals',      href: '#portals'      },
+  { label: 'Pricing',      href: '#pricing'      },
 ]
 
 export function Navbar({ onGetStarted }: { onGetStarted: () => void }) {
-  const [scrolled, setScrolled] = useState(false)
-
-  useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 10)
-    handleScroll()
-    window.addEventListener('scroll', handleScroll, { passive: true })
-    return () => window.removeEventListener('scroll', handleScroll)
-  }, [])
+  const [menuOpen, setMenuOpen] = useState(false)
 
   return (
-    <motion.nav
-      initial={{ y: -20, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      className={`sticky top-0 z-50 px-4 md:px-6 py-4 md:py-6 w-full transition-colors duration-300 ${scrolled ? 'border-b border-white/5' : 'border-b border-transparent'}`}
-    >
-      <div className="liquid-glass rounded-full px-6 py-3 flex items-center justify-between max-w-5xl mx-auto">
-        <div className="flex items-center gap-8">
-          <a href="/" className="flex items-center gap-2">
-            <Layers className="w-5 h-5 text-white" />
-            <span className="text-white font-semibold text-lg">SquadOS</span>
-          </a>
-
-          <div className="hidden md:flex items-center gap-8 text-white/70 text-sm font-medium">
+    <header className="sticky top-0 z-50 border-b border-line bg-white">
+      <nav aria-label="Main" className="container-page flex h-16 items-center justify-between gap-4">
+        <div className="flex items-center gap-10">
+          <a href="/" aria-label="SquadOS home" className="flex"><Logo /></a>
+          <div className="hidden items-center gap-7 text-[0.9375rem] text-muted md:flex">
             {LINKS.map(({ label, href }) => (
-              <a key={label} href={href} className="hover:text-white transition-colors duration-300">
-                {label}
-              </a>
+              <a key={label} href={href} className="transition-colors hover:text-ink">{label}</a>
             ))}
           </div>
         </div>
 
-        <div className="flex items-center gap-3">
-          <a
-            href="https://squad-os-six.vercel.app/login"
-            className="hidden sm:inline text-white/70 hover:text-white transition-colors text-sm font-medium"
-          >
+        <div className="flex items-center gap-2">
+          <a href={LOGIN_URL} className="hidden px-3 py-2 text-[0.9375rem] font-medium text-muted transition-colors hover:text-ink md:block">
             Log in
           </a>
+          <button onClick={onGetStarted} className="btn btn-primary max-sm:px-3.5">Get Started</button>
           <button
-            onClick={onGetStarted}
-            className="glass-action rounded-full px-4 sm:px-5 py-2 text-xs sm:text-sm font-medium text-white transition-all whitespace-nowrap"
+            onClick={() => setMenuOpen(open => !open)}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
+            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+            className="-mr-2.5 flex h-11 w-11 items-center justify-center rounded-lg text-muted md:hidden"
           >
-            Get Started
+            {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
-      </div>
-    </motion.nav>
+      </nav>
+
+      {menuOpen && (
+        <div id="mobile-menu" className="absolute inset-x-0 top-full border-b border-line bg-white md:hidden">
+          <div className="container-page flex flex-col py-2">
+            {[...LINKS, { label: 'Log in', href: LOGIN_URL }].map(({ label, href }) => (
+              <a key={label} href={href} onClick={() => setMenuOpen(false)} className="py-3 text-base">{label}</a>
+            ))}
+          </div>
+        </div>
+      )}
+    </header>
   )
 }

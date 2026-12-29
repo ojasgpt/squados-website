@@ -1,38 +1,23 @@
 import { ArrowRight } from 'lucide-react'
-import { motion } from 'motion/react'
+import { PitchLines } from './PitchLines'
 
 export function CtaBanner({ onGetStarted }: { onGetStarted: () => void }) {
   return (
-    <section className="section-flow py-32 px-6">
-      <div className="section-inner max-w-6xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          viewport={{ once: true, margin: '-80px' }}
-          className="premium-card relative rounded-3xl p-10 lg:p-16 text-center overflow-hidden"
-        >
-          <div className="absolute inset-0 opacity-30 pointer-events-none bg-[radial-gradient(circle_at_top,rgba(124,58,237,0.35),transparent_45%)]" />
-          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-96 h-48 bg-violet-600/15 rounded-full blur-3xl pointer-events-none" />
-          <div className="relative">
-            <h2
-              className="display-heading text-4xl md:text-6xl bg-gradient-to-b from-white via-white/95 to-white/70 bg-clip-text text-transparent mb-4"
-            >
-              Ready to launch your first academy?
-            </h2>
-            <p className="text-white/50 text-lg max-w-xl mx-auto mb-8">
-              Start your 14-day free trial today — no card needed, no developers required, live in under 30 minutes.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <button onClick={onGetStarted} className="primary-action rounded-full px-8 py-4 text-base font-semibold text-white transition-all inline-flex items-center justify-center gap-2">
-                Get your academy started <ArrowRight className="w-4 h-4" />
-              </button>
-              <button onClick={onGetStarted} className="glass-action rounded-full px-8 py-4 text-base font-medium text-white/85 transition-all">
-                Book a demo
-              </button>
-            </div>
-          </div>
-        </motion.div>
+    <section className="relative overflow-hidden bg-brand text-white">
+      <PitchLines className="pointer-events-none absolute left-1/2 top-1/2 w-[70rem] max-w-none -translate-x-1/2 -translate-y-1/2 text-white/15" />
+      <div className="section container-page relative flex flex-col items-center text-center">
+        <h2 className="heading">Ready to launch your first academy?</h2>
+        <p className="mt-5 max-w-xl text-[1.0625rem] leading-relaxed text-white/90">
+          Start your 14-day free trial today — no card needed, no developers required, live in under 30 minutes.
+        </p>
+        <div className="mt-8 flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row">
+          <button onClick={onGetStarted} className="btn bg-white text-brand hover:bg-brand-tint focus-visible:outline-white">
+            Get your academy started <ArrowRight className="h-4 w-4" />
+          </button>
+          <button onClick={onGetStarted} className="btn border-white/60 hover:bg-brand-dark focus-visible:outline-white">
+            Book a demo
+          </button>
+        </div>
       </div>
     </section>
   )

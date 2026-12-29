@@ -1,5 +1,4 @@
-import { Check, ChevronRight, Star } from 'lucide-react'
-import { motion } from 'motion/react'
+import { Check } from 'lucide-react'
 
 const PLANS = [
   {
@@ -17,7 +16,6 @@ const PLANS = [
       'Email support',
     ],
     cta: 'Get started',
-    variant: 'ghost' as const,
   },
   {
     name: 'Growth',
@@ -35,7 +33,6 @@ const PLANS = [
       'Priority support',
     ],
     cta: 'Get started',
-    variant: 'primary' as const,
   },
   {
     name: 'Elite',
@@ -52,102 +49,64 @@ const PLANS = [
       'Dedicated onboarding',
     ],
     cta: 'Talk to us',
-    variant: 'ghost' as const,
   },
 ]
 
 export function Pricing({ onSelectPlan }: { onSelectPlan: (plan: string) => void }) {
   return (
-    <section id="pricing" className="section-flow py-32 px-6">
-      <div className="absolute top-20 left-1/2 h-96 w-96 -translate-x-1/2 rounded-full bg-violet-600/10 blur-3xl" />
-      <div className="section-inner max-w-6xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          viewport={{ once: true, margin: '-80px' }}
-          className="text-center mb-14"
-        >
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.045] px-3 py-1 text-[11px] font-medium text-white/60 mb-4 backdrop-blur-md">
-            <Star className="w-3 h-3" /> Pricing
-          </div>
-          <h2
-            className="display-heading text-4xl md:text-6xl bg-gradient-to-b from-white via-white/95 to-white/70 bg-clip-text text-transparent mb-4"
-          >
-            Simple, transparent pricing.
-          </h2>
-          <p className="text-white/50 text-lg max-w-xl mx-auto">
+    <section id="pricing" className="section bg-surface">
+      <div className="container-page">
+        <div className="mx-auto max-w-2xl text-center">
+          <h2 className="heading">Simple, transparent pricing.</h2>
+          <p className="lede mt-5 text-balance">
             No setup fees. No surprise charges. Cancel anytime.
             Start free for 14 days on any plan.
           </p>
-        </motion.div>
+          <p className="mt-3 text-sm text-muted">
+            Pricing in INR · Regional pricing available for UK, Middle East, Europe &amp; Africa
+          </p>
+        </div>
 
-        <p className="text-center text-white/30 text-xs mb-8 -mt-8">
-          Pricing in INR · Regional pricing available for UK, Middle East, Europe &amp; Africa
-        </p>
-
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
-          {PLANS.map(({ name, price, period, desc, badge, features, cta, variant }, index) => (
-            <motion.div
+        <div className="mt-12 grid gap-5 lg:grid-cols-3">
+          {PLANS.map(({ name, price, period, desc, badge, features, cta }) => (
+            <div
               key={name}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: index * 0.1, ease: [0.16, 1, 0.3, 1] }}
-              viewport={{ once: true, margin: '-80px' }}
-              className={`premium-card rounded-3xl p-8 relative flex flex-col ${badge ? 'ring-1 ring-violet-400/40 shadow-[0_0_70px_rgba(124,58,237,0.24)]' : ''}`}
+              className={`flex flex-col rounded-xl border bg-white p-6 md:p-7 ${badge ? 'border-brand ring-1 ring-brand' : 'border-line'}`}
             >
-              {badge && (
-                <div className="absolute -top-3 left-1/2 -translate-x-1/2">
-                  <span className="px-4 py-1 rounded-full bg-violet-600 text-white text-xs font-semibold whitespace-nowrap">
-                    {badge}
-                  </span>
-                </div>
-              )}
-
-              <div className="mb-6">
-                <p className="font-semibold text-white mb-1">{name}</p>
-                <div className="flex items-end gap-1 mb-2">
-                  <span className="font-semibold text-4xl text-white">{price}</span>
-                  <span className="text-white/35 text-sm mb-1">{period}</span>
-                </div>
-                <p className="text-white/40 text-sm">{desc}</p>
+              <div className="flex min-h-7 items-center justify-between gap-3">
+                <h3 className="text-lg font-semibold">{name}</h3>
+                {badge && (
+                  <span className="rounded-md bg-brand-tint px-2.5 py-1 text-[0.8125rem] font-medium text-brand">{badge}</span>
+                )}
               </div>
-
-              <ul className="space-y-3 mb-8 flex-1">
+              <p className="mt-4 flex items-baseline gap-1">
+                <span className="text-4xl font-semibold tracking-tight">{price}</span>
+                <span className="text-muted">{period}</span>
+              </p>
+              <p className="mt-3 text-[0.9375rem] leading-relaxed text-muted lg:min-h-12">{desc}</p>
+              <button
+                onClick={() => onSelectPlan(name)}
+                aria-label={`${cta}: ${name} plan`}
+                className={`btn mt-6 w-full ${badge ? 'btn-primary' : 'btn-secondary'}`}
+              >
+                {cta}
+              </button>
+              <ul className="mt-6 space-y-3 border-t border-line pt-6">
                 {features.map(feature => (
-                  <li key={feature} className="flex items-start gap-2.5 text-sm text-white/65">
-                    <Check className="w-4 h-4 text-emerald-300 mt-0.5 flex-shrink-0" />
+                  <li key={feature} className="flex items-start gap-2.5 text-[0.9375rem]">
+                    <Check className="mt-1 h-4 w-4 shrink-0 text-brand" />
                     {feature}
                   </li>
                 ))}
               </ul>
-
-              <button
-                onClick={() => onSelectPlan(name)}
-                className={
-                  variant === 'primary'
-                    ? 'primary-action rounded-full px-8 py-3 text-sm font-semibold text-white transition-all w-full inline-flex items-center justify-center gap-2'
-                    : 'glass-action rounded-full px-8 py-3 text-sm font-medium text-white/85 transition-all w-full inline-flex items-center justify-center gap-2'
-                }
-              >
-                {cta} <ChevronRight className="w-4 h-4" />
-              </button>
-            </motion.div>
+            </div>
           ))}
         </div>
 
-        <motion.p
-          initial={{ opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-          viewport={{ once: true, margin: '-80px' }}
-          className="text-center text-white/35 text-sm mt-8"
-        >
+        <p className="mt-8 text-center text-[0.9375rem] text-muted">
           Need a custom plan for multiple academies, a club network, or global billing?{' '}
-          <a href="mailto:hello@squados.in" className="text-violet-300 hover:text-violet-200 underline">
-            Talk to us
-          </a>
-        </motion.p>
+          <a href="mailto:hello@squados.in" className="font-medium text-brand underline underline-offset-2">Talk to us</a>
+        </p>
       </div>
     </section>
   )

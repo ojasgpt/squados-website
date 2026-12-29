@@ -21,8 +21,9 @@ export default function App() {
   }
 
   return (
-    <div className="ambient-page bg-black text-white overflow-x-hidden selection:bg-white selection:text-black">
+    <>
       <Navbar onGetStarted={() => openLead()} />
+      <main>
       <Hero onStartTrial={() => openLead()} />
       <LogoStrip />
       <GlobalReady />
@@ -31,8 +32,9 @@ export default function App() {
       <Portals />
       <Pricing onSelectPlan={openLead} />
       <CtaBanner onGetStarted={() => openLead()} />
+      </main>
       <Footer />
-      <LeadForm open={leadOpen} defaultPlan={leadPlan} onClose={() => setLeadOpen(false)} />
-    </div>
+      {leadOpen && <LeadForm defaultPlan={leadPlan} onClose={() => setLeadOpen(false)} />}
+    </>
   )
 }
