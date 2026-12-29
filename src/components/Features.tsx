@@ -1,4 +1,4 @@
-import { BarChart3, Globe, Puzzle, Rocket, Settings, Shield } from 'lucide-react'
+import { BarChart3, BookOpen, ClipboardCheck, IndianRupee, Shield, Upload } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 
 const FEATURES: Array<{
@@ -7,34 +7,34 @@ const FEATURES: Array<{
   desc: string
 }> = [
   {
-    icon: Puzzle,
-    title: 'Drag-and-drop module builder',
-    desc: 'Pick exactly which portals each academy needs — Coach, Player, Parent, Physio, Scout. Drag them in, leave the rest out. Clean for the client, simple for you.',
-  },
-  {
-    icon: Settings,
-    title: 'Feature-level toggles',
-    desc: 'Within each portal, turn individual features on or off. One academy might want the Coach portal but only ratings and tournaments — two toggles, done.',
-  },
-  {
-    icon: Rocket,
-    title: 'Launch without developers',
-    desc: 'From onboarding to a branded, live portal — fast. No code, no complex setup, no waiting on IT. Any non-technical person on your team can run it.',
-  },
-  {
-    icon: Globe,
-    title: 'Custom branding per academy',
-    desc: "Upload a logo, pick a colour. Every academy's portal looks like their own product — their name, their colours, their workspace. SquadOS stays in the background.",
+    icon: ClipboardCheck,
+    title: 'Session logging',
+    desc: 'Coaches log each session and rate the players who trained. Unlogged sessions and pending ratings show on their dashboard.',
   },
   {
     icon: BarChart3,
-    title: 'Player tracking and reports',
-    desc: 'Football, physical, and attendance scores tracked across every session. Coaches rate on mobile after each session. Parents get visibility into their child\'s progress.',
+    title: 'Evaluations and reports',
+    desc: 'Coaches evaluate players as the season goes on. Reports show progress for a player, a squad or the academy.',
+  },
+  {
+    icon: BookOpen,
+    title: 'Curriculum and stages',
+    desc: 'Your head coach sets the curriculum and development stages, so every squad works to the same plan.',
+  },
+  {
+    icon: IndianRupee,
+    title: 'Fee management',
+    desc: 'Record payments and follow up on pending and overdue fees without a separate spreadsheet.',
+  },
+  {
+    icon: Upload,
+    title: 'Import from a spreadsheet',
+    desc: 'Bring in your existing player list from CSV or Excel instead of typing it out again.',
   },
   {
     icon: Shield,
-    title: 'Academy-level data separation',
-    desc: "Each academy's data is kept separate with role-based access control. Coaches see only their squads. Admins control what each portal can access.",
+    title: 'Access by role',
+    desc: "Admins, head coaches and coaches each get their own login and menu. Your academy's data is kept separate from every other academy's.",
   },
 ]
 
@@ -49,8 +49,7 @@ export function Features() {
             Nothing they don't.
           </h2>
           <p className="lede mt-5">
-            SquadOS is modular by design. Every feature serves a real workflow.
-            Nothing is bolted on to look impressive in a demo.
+            Each feature is here because running an academy needs it, from the training pitch to the fee register.
           </p>
         </div>
 

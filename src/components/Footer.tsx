@@ -27,8 +27,7 @@ export function Footer() {
         <div className="col-span-2">
           <Logo />
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted">
-            The operating system for football academies. Built so anyone can launch
-            a world-class academy portal without writing a single line of code.
+            The operating system for football academies. Squads, sessions, player development and fees in one place.
           </p>
         </div>
 

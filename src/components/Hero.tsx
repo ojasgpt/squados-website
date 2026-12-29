@@ -12,8 +12,8 @@ export function Hero({ onStartTrial }: { onStartTrial: () => void }) {
             The operating system for football academies.
           </h1>
           <p className="lede mt-6 max-w-xl text-balance">
-            Launch your academy's full digital portal — player tracking, coach dashboards,
-            parent reports — in under 30 minutes. No developers. No delays.
+            Run your squads, sessions, player development and fees in one place,
+            and see which coaches have logged their sessions.
           </p>
           <div className="mt-8 flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row">
             <button onClick={onStartTrial} className="btn btn-primary">

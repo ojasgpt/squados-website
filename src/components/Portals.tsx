@@ -1,17 +1,18 @@
-import { BarChart3, Bell, HeartPulse, Search, TrendingUp, Users } from 'lucide-react'
+import { BarChart3, Bell, ClipboardList, HeartPulse, TrendingUp, Users } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 
 const PORTALS: Array<{
   name: string
   desc: string
   icon: LucideIcon
+  comingSoon?: boolean
 }> = [
-  { name: 'Admin Portal',   desc: 'Academy overview, player management, report generation, coach oversight',    icon: BarChart3 },
-  { name: 'Coach Portal',   desc: 'Session management, player ratings, attendance, development tracking',       icon: Users },
-  { name: 'Player Portal',  desc: 'Personal progress, session history, skill scores, pathway goals',           icon: TrendingUp },
-  { name: 'Parent Portal',  desc: 'Weekly reports, attendance records, payment history, direct messaging',     icon: Bell },
-  { name: 'Physio Portal',  desc: 'Injury records, return-to-play protocols, fitness assessments',             icon: HeartPulse },
-  { name: 'Scout Portal',   desc: 'Player discovery, shortlists, performance benchmarking across academies',   icon: Search },
+  { name: 'Admin', desc: 'Academy overview, players, squads, staff, fees and reports', icon: BarChart3 },
+  { name: 'Head Coach', desc: 'Coaches, schedule, curriculum, development stages and evaluations', icon: ClipboardList },
+  { name: 'Coach', desc: 'Session logging, player ratings, evaluations and squad reports', icon: Users },
+  { name: 'Player', desc: 'Personal progress, session history and pathway goals', icon: TrendingUp, comingSoon: true },
+  { name: 'Parent', desc: "Their child's reports and payment history", icon: Bell, comingSoon: true },
+  { name: 'Physio, Scout and Analyst', desc: 'Injury records, player discovery and performance analysis', icon: HeartPulse, comingSoon: true },
 ]
 
 export function Portals() {
@@ -21,20 +22,22 @@ export function Portals() {
         <div>
           <h2 className="heading">Every role, its own portal.</h2>
           <p className="lede mt-5">
-            Mix and match portals for each client. Drag in only what they pay for.
-            Every portal is production-ready from day one.
-          </p>
-          <p className="mt-6 text-sm font-medium">
-            + Analyst, Welfare, Scout, Fitness, Facilities, Finance &amp; more — every role covered
+            Each person signs in to the screens their job needs. Admin, Head Coach and Coach
+            are available now. The others are on the way.
           </p>
         </div>
 
         <ul className="divide-y divide-line rounded-xl border border-line">
-          {PORTALS.map(({ name, desc, icon: Icon }) => (
+          {PORTALS.map(({ name, desc, icon: Icon, comingSoon }) => (
             <li key={name} className="flex gap-4 p-4 md:px-5">
               <div className="icon-tile"><Icon className="h-[1.125rem] w-[1.125rem]" /></div>
               <div>
-                <h3 className="text-[0.9375rem] font-semibold">{name}</h3>
+                <h3 className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[0.9375rem] font-semibold">
+                  {name}
+                  {comingSoon && (
+                    <span className="rounded-md bg-surface px-2 py-0.5 text-[0.8125rem] font-medium text-muted">Coming soon</span>
+                  )}
+                </h3>
                 <p className="mt-0.5 text-sm leading-relaxed text-muted">{desc}</p>
               </div>
             </li>

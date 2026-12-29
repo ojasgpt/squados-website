@@ -6,27 +6,27 @@ const STEPS: Array<{
 }> = [
   {
     number: '1',
-    title: 'Create the client',
-    desc: 'Enter academy name, primary contact, sport type, and confirm payment plan. Takes 90 seconds. Their workspace is created instantly.',
-    detail: 'Name · Contact · Sport · Plan',
+    title: 'Tell us about your academy',
+    desc: 'Send us your academy name, contact details and number of players. We reply within 24 hours.',
+    detail: 'Name · Contact · Players',
   },
   {
     number: '2',
-    title: 'Select modules & features',
-    desc: 'Drag portals into the active zone. Expand each one to toggle individual features on or off. Apply a plan template for common configurations.',
-    detail: 'Drag · Drop · Toggle',
+    title: 'We set up your workspace',
+    desc: 'We create your academy in SquadOS and send you your admin login.',
+    detail: 'Workspace · Admin login',
   },
   {
     number: '3',
-    title: 'Set branding',
-    desc: "Upload the academy's logo, pick their colours. The portal instantly reflects their identity — their name, their look, on squados.app.",
-    detail: 'Logo · Colour · Subdomain',
+    title: 'Add your people',
+    desc: 'Import your players, create squads, and add your head coach and coaches.',
+    detail: 'Players · Squads · Coaches',
   },
   {
     number: '4',
-    title: 'Publish & invite',
-    desc: 'Hit Publish. The academy admin receives login credentials and a getting-started guide automatically. Your work is done.',
-    detail: 'Live in minutes',
+    title: 'Start training',
+    desc: 'Coaches log their first sessions and you follow the academy from your dashboard.',
+    detail: 'Sessions · Ratings · Reports',
   },
 ]
 
@@ -36,12 +36,12 @@ export function HowItWorks() {
       <div className="container-page">
         <div className="max-w-2xl">
           <h2 className="heading">
-            Onboard any client.
+            Get your academy running.
             <br />
-            No technical skills required.
+            No technical skills needed.
           </h2>
           <p className="lede mt-5">
-            Four steps. Under 30 minutes. Any person on your sales team can do it.
+            Four steps from first message to first logged session.
           </p>
         </div>
 
